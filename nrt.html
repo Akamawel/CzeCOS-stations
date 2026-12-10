@@ -834,6 +834,49 @@ details.cmpch>summary{color:var(--ink)}details.cmpch>summary h3{color:var(--ink)
 .ab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #abtip{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--rule2);box-shadow:var(--shadow);padding:8px 10px;font:400 13.5px/1.45 var(--sans);pointer-events:none}
 #abtip[hidden]{display:none}
+/* v4.6 (review): Menu button on narrow screens */
+.nav .mnb{display:none;align-items:center;gap:6px;background:none;border:1px solid currentColor;color:inherit;font:600 13px var(--sans);padding:5px 9px;cursor:pointer;margin-left:auto}
+.nav .mpanel{position:fixed;left:12px;right:12px;top:calc(var(--nav) + env(safe-area-inset-top,0px));max-height:75vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--rule);box-shadow:var(--shadow);padding:8px;z-index:60;display:grid;gap:1px}
+.nav .mpanel[hidden]{display:none}
+.nav .mpanel .mph{margin:4px 10px 2px;font:600 12px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.nav .mpanel .mpi{display:block;text-align:left;background:none;border:0;color:var(--ink);padding:9px 10px;font:500 15px var(--sans);text-decoration:none;cursor:pointer}
+.nav .mpanel .mpi:hover,.nav .mpanel .mpi:focus-visible{background:var(--bg2)}
+.nav .mpanel .mpi b{display:block;font-weight:600}.nav .mpanel .mpi small{display:block;font-size:12.5px;color:var(--accent);margin-top:1px}
+.nav .mpanel .mpi[aria-current] b::after{content:" ●";font-size:9px;vertical-align:2px;color:var(--accent)}
+.nav .mpanel hr{border:0;border-top:1px solid var(--rule);margin:6px 0}
+@media (max-width:840px){.nav .links{display:none!important}.nav .mnb{display:inline-flex}}
+@media (max-width:440px){.nav .mnb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.nav .mnb{padding:5px 7px}}
+.abmore{margin-top:26px;border-top:1px solid var(--rule);padding-top:12px}
+.abmore summary{cursor:pointer;font:600 16px var(--sans);color:var(--accent);list-style:none;display:flex;align-items:center;gap:8px}
+.abmore summary::-webkit-details-marker{display:none}
+.abmore summary::before{content:"+";display:inline-block;width:18px;text-align:center;font-weight:700}
+.abmore[open] summary::before{content:"−"}
+.abmore .lists{margin-top:14px}
+/* v4.6b: station section with the one-year fingerprint, the small map below the satellite year and the tie lines */
+.place.s2.v46{display:flex;gap:44px;align-items:flex-start;position:relative}
+.place.v46 .pcol{display:flex;flex-direction:column;gap:28px;min-width:0}
+.place.v46 .pcol.pl{flex:1 1 auto}.place.v46 .pcol.pr{flex:0 0 clamp(300px,34%,430px);position:relative;z-index:3}
+.place.v46 .locsm .locmap.under{margin-top:0}
+.place.v46 svg.tie{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:4}
+.place.v46 svg.tie line{stroke:var(--ink);stroke-width:1.2;opacity:.6;stroke-dasharray:5 3}
+@media (max-width:900px){.place.s2.v46{flex-direction:column;gap:24px}.place.v46 .pcol{display:contents}.place.v46 .pdesc{order:1}.place.v46 .pside{order:2;width:100%}.place.v46 .locsm{order:3;width:100%}.place.v46 .fpw{order:4;width:100%}}
+.fpw.solo{margin-top:28px}
+.fpw .fph{font-size:19px;font-weight:600;margin:0 0 4px}
+.fpw .fpin{margin:0 0 10px;color:var(--ink2);font-size:14.5px}
+.fpw .fpc{position:relative;width:100%}
+.fpw .fpc canvas{position:absolute;image-rendering:pixelated}
+.fpw .fpc svg{position:absolute;left:0;top:0;overflow:visible}
+.fpw .fpc .t{font:12px var(--sans);fill:var(--muted)}
+.fpw .fpsunl path{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:5 3;filter:drop-shadow(0 0 1px rgba(0,0,0,.7))}
+.fpw .fpsea line{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:6 3}.fpw .fpsea line.br{stroke-dasharray:none;stroke-width:2}
+.fpw .fpm{fill:rgba(255,255,255,.04);stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.85));cursor:help}
+.fpw .fpb{cursor:help}.fpw .fpb circle{fill:var(--accent);stroke:#fff;stroke-width:2}.fpw .fpb text{font:700 12px var(--sans);fill:#fff;pointer-events:none}
+.fpw .fpb:hover circle,.fpw .fpb:focus circle{fill:var(--ink)}
+.fpw .fpb:focus{outline:none}
+.fpw .fpr{font-size:13px;color:var(--ink2);min-height:1.4em;margin-top:4px;font-variant-numeric:tabular-nums}
+.fpw .fpl{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:12.5px;color:var(--muted)}
+.fpw .fpbar{display:inline-block;width:120px;height:10px;background:linear-gradient(90deg,#1b7837,#5aae61 30%,#c7e5b4 50%,#f2efe6 62.5%,#dfc27d 80%,#8c510a);border:1px solid var(--rule)}
+.fpw .fpsun{display:inline-block;width:22px;border-top:2px dashed #fff;filter:drop-shadow(0 0 1px rgba(0,0,0,.8));margin-right:6px;vertical-align:middle}
 
 .nav{background:var(--panel);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
 .thead{background:var(--cgblue)!important}
@@ -982,7 +1025,7 @@ function render(){document.documentElement.lang=lang;document.querySelectorAll('
    <div class="tw"><table class="t" style="max-width:980px"><thead><tr><th>${T('Thresholds in each release','u* thresholds v každém vydání')}</th><th>${T('First release: bias','První vydání: odchylka')}</th><th>${T('typical difference','typický rozdíl')}</th><th>${T('After 7 days: typical difference','Po 7 dnech: typický rozdíl')}</th><th>${T('After 14 days: bias','Po 14 dnech: odchylka')}</th><th>${T('typical difference','typický rozdíl')}</th></tr></thead><tbody>
    <tr><td>${T("Last year's","Loňské")}</td><td>+0.26</td><td>1.16</td><td>0.73</td><td>+0.20</td><td>0.72</td></tr>
    <tr><td>${T("Weekly; a season not yet resolved takes last year's","Týdně; dosud nerozlišená sezóna bere loňský")}</td><td>+0.22</td><td>1.13</td><td>0.71</td><td>+0.12</td><td>0.68</td></tr>
-   <tr class="hi"><td>${T('Weekly; a season not yet resolved takes the latest resolved 2026 season (the weekly rule, used now)','Týdně; dosud nerozlišená sezóna bere poslední rozlišenou sezónu 2026 (týdenní pravidlo, používá se nyní)')}</td><td>+0.03</td><td>0.89</td><td>0.46</td><td>−0.04</td><td>0.53</td></tr>
+   <tr class="hi"><td>${T('Weekly; a season not yet resolved takes the latest resolved 2026 season (the weekly rule: selected for nightly operation, tested in replay)','Týdně; dosud nerozlišená sezóna bere poslední rozlišenou sezónu 2026 (týdenní pravidlo: vybráno pro noční provoz, ověřeno při přehrání)')}</td><td>+0.03</td><td>0.89</td><td>0.46</td><td>−0.04</td><td>0.53</td></tr>
    <tr><td>${T("Reference: final fluxes and tower weather, last year's thresholds","Reference: finální toky uhlíku a vody a počasí z věže, loňské u* thresholds")}</td><td>+0.10</td><td>0.90</td><td>0.46</td><td>+0.12</td><td>0.44</td></tr>
    </tbody></table></div>
    <ul class="op" style="margin-top:14px">
@@ -1019,7 +1062,7 @@ function render(){document.documentElement.lang=lang;document.querySelectorAll('
    <li>${T('The weekly u* threshold rule, with a revision policy for provisional values.','Týdenní pravidlo pro u* thresholds a pravidla pro revize předběžných hodnot.')}</li><li>${T('A contact person for data delivery and review at each station.','Kontaktní osoba pro dodávku dat a kontrolu u každé stanice.')}</li></ul></div></section>
   ${site('LNZ')}${site('BK1')}${site('STI')}
   ${diag()}
-  <footer><div class="wrap"><p><b>CzeCOS stations</b> · ${T('NRT data – for colleagues','Data NRT – pro kolegy')} · v4.5 · 9 Dec 2026</p><p>${T('Sources: post-processing reports of the provisional chain for Lanžhot (5 Dec 2026), Bílý Kříž (8 Dec 2026) and Štítná (9 Dec 2026); release replays of the weekly threshold rule at Bílý Kříž (corrected 8 Dec 2026), Lanžhot and Štítná (9 Dec 2026); unified CzechGlobe datasets of 1 Dec 2026; working diagram “CzeCOS NRT vs final flux processing” (7–8 Dec 2026). EddyFlow: Jonathan Muller, ETH Zurich, ','Zdroje: zprávy o předběžném zpracování pro Lanžhot (5. 12. 2026), Bílý Kříž (8. 12. 2026) a Štítnou (9. 12. 2026); přehrání vydání s týdenním pravidlem pro u* thresholds na Bílém Kříži (opraveno 8. 12. 2026), Lanžhotu a Štítné (9. 12. 2026); jednotné soubory CzechGlobe z 1. 12. 2026; pracovní schéma „CzeCOS NRT vs final flux processing“ (7.–8. 12. 2026). EddyFlow: Jonathan Muller, ETH Curych, ')}${EFL}.</p></div></footer>`;
+  <footer><div class="wrap"><p><b>CzeCOS stations</b> · ${T('NRT data – for colleagues','Data NRT – pro kolegy')} · v4.6 · 9 Dec 2026</p><p>${T('Sources: post-processing reports of the provisional chain for Lanžhot (5 Dec 2026), Bílý Kříž (8 Dec 2026) and Štítná (9 Dec 2026); release replays of the weekly threshold rule at Bílý Kříž (corrected 8 Dec 2026), Lanžhot and Štítná (9 Dec 2026); unified CzechGlobe datasets of 1 Dec 2026; working diagram “CzeCOS NRT vs final flux processing” (7–8 Dec 2026). EddyFlow: Jonathan Muller, ETH Zurich, ','Zdroje: zprávy o předběžném zpracování pro Lanžhot (5. 12. 2026), Bílý Kříž (8. 12. 2026) a Štítnou (9. 12. 2026); přehrání vydání s týdenním pravidlem pro u* thresholds na Bílém Kříži (opraveno 8. 12. 2026), Lanžhotu a Štítné (9. 12. 2026); jednotné soubory CzechGlobe z 1. 12. 2026; pracovní schéma „CzeCOS NRT vs final flux processing“ (7.–8. 12. 2026). EddyFlow: Jonathan Muller, ETH Curych, ')}${EFL}.</p></div></footer>`;
   document.querySelectorAll('[data-ch]').forEach(b=>{const draw=()=>chart(b);draw();new ResizeObserver(draw).observe(b)});
   if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50)}}
 function chart(box){const c=box.dataset.c,n=N[c],W=box.clientWidth,Hh=box.clientHeight,m={l:46,r:10,t:12,b:26},iw=W-m.l-m.r,ih=Hh-m.t-m.b;if(W<50)return;
